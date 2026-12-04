@@ -1,0 +1,47 @@
+{
+  "dataset": "iqair_air_quality",
+  "version": "1.0.0",
+  "description": "Hourly city-level AQI (US & CN) and weather for 10 Indonesian cities from the IQAir AirVisual API",
+  "owner": "Kelompok 3 - data engineering",
+  "steward": "steward",
+  "source": "IQAir AirVisual API v2, Community plan, endpoint nearest_city",
+  "classification": "public",
+  "pii": false,
+  "usage_note": "Non-commercial academic use under the IQAir Community API terms",
+  "refresh": "hourly",
+  "retention_days": {"landing": 30, "bronze": 365, "silver": 365, "gold": 1825},
+  "layers": {
+    "landing": "hdfs://namenode:9000/datalake/landing/iqair",
+    "bronze": "hdfs://namenode:9000/datalake/bronze/iqair_raw",
+    "silver": "hdfs://namenode:9000/datalake/silver/iqair_hourly",
+    "quarantine": "hdfs://namenode:9000/datalake/quarantine/iqair",
+    "gold_city_daily": "hdfs://namenode:9000/datalake/gold/city_daily",
+    "gold_latest": "hdfs://namenode:9000/datalake/gold/city_latest",
+    "audit_log": "hdfs://namenode:9000/datalake/_governance/audit_log",
+    "dq_report": "hdfs://namenode:9000/datalake/_governance/dq_report"
+  },
+  "schema_silver": [
+    {"name": "city", "type": "string", "nullable": false, "description": "City name returned by IQAir"},
+    {"name": "city_label", "type": "string", "nullable": false, "description": "City requested in config/cities.json"},
+    {"name": "ts", "type": "timestamp", "nullable": false, "description": "Observation hour (UTC)"},
+    {"name": "obs_date", "type": "date", "nullable": false, "description": "Observation date in WIB (UTC+7)"},
+    {"name": "aqius", "type": "int", "nullable": false, "description": "AQI, US EPA scale"},
+    {"name": "mainus", "type": "string", "nullable": true, "description": "Main pollutant for AQI US (p2 = PM2.5, p1 = PM10, o3, n2, s2, co)"},
+    {"name": "aqi_category", "type": "string", "nullable": false, "description": "US EPA AQI category"},
+    {"name": "lat", "type": "double", "nullable": false, "description": "Latitude of the IQAir city"},
+    {"name": "lon", "type": "double", "nullable": false, "description": "Longitude of the IQAir city"}
+  ],
+  "dq_rules": [
+    {"id": "DQ01_api_success", "description": "HTTP 200 and status = success", "severity": "error"},
+    {"id": "DQ02_not_null", "columns": ["city", "ts", "aqius", "lat", "lon"], "severity": "error"},
+    {"id": "DQ03_aqi_range", "column": "aqius", "min": 0, "max": 500, "severity": "error"},
+    {"id": "DQ04_ts_not_future", "max_future_minutes": 60, "severity": "error"},
+    {"id": "DQ05_geo_bbox_indonesia", "lat": [-11.5, 6.5], "lon": [94.5, 141.5], "severity": "error"}
+  ],
+  "dq_gate_min_pass_rate": 0.9,
+  "access_policy": {
+    "etl": "service account: write landing, bronze, silver, gold, quarantine, _governance",
+    "steward": "read silver, gold, quarantine, _governance; read gov-* indices",
+    "analyst": "read gold only; read iqair-* indices in Kibana"
+  }
+}

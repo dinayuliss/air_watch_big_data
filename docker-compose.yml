@@ -1,0 +1,118 @@
+name: bigdata-demo
+
+x-spark-image: &spark-image apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+
+services:
+  # ---------------- Storage: HDFS (1 NameNode + 2 DataNodes, replication 2) ----------------
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    hostname: namenode
+    environment:
+      CLUSTER_NAME: bigdata-demo
+    env_file: [./hadoop.env]
+    ports: ["127.0.0.1:9870:9870", "127.0.0.1:9000:9000"]
+    volumes:
+      - hadoop_namenode:/hadoop/dfs/name
+      - ./data:/data
+    restart: unless-stopped
+
+  datanode1:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode1
+    hostname: datanode1
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+    env_file: [./hadoop.env]
+    volumes: [hadoop_datanode1:/hadoop/dfs/data]
+    depends_on: [namenode]
+    restart: unless-stopped
+
+  datanode2:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode2
+    hostname: datanode2
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+    env_file: [./hadoop.env]
+    volumes: [hadoop_datanode2:/hadoop/dfs/data]
+    depends_on: [namenode]
+    restart: unless-stopped
+
+  # ---------------- Processing: Apache Spark standalone (1 master + 1 worker) ----------------
+  spark-master:
+    image: *spark-image
+    container_name: spark-master
+    hostname: spark-master
+    user: "0"
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master --port 7077 --webui-port 8080
+    environment:
+      HADOOP_USER_NAME: etl          # Spark acts as the 'etl' service account on HDFS
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:7077:7077", "127.0.0.1:4040:4040"]
+    volumes:
+      - ./spark/jobs:/opt/jobs
+      - ./governance:/opt/governance
+      - ./spark/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ivy_cache:/tmp/.ivy2
+    restart: unless-stopped
+
+  spark-worker:
+    image: *spark-image
+    container_name: spark-worker
+    hostname: spark-worker
+    user: "0"
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g --webui-port 8081
+    environment:
+      HADOOP_USER_NAME: etl
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on: [spark-master]
+    restart: unless-stopped
+
+  # ---------------- Serving: Elasticsearch + Kibana (security on, RBAC) ----------------
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    container_name: elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
+      ES_JAVA_OPTS: "-Xms1g -Xmx1g"
+    ports: ["127.0.0.1:9200:9200"]
+    volumes: [es_data:/usr/share/elasticsearch/data]
+    mem_limit: 2g
+    restart: unless-stopped
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.3
+    container_name: kibana
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ${KIBANA_SYSTEM_PASSWORD}
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: kelompok3-bigdata-demo-key-32chars!!
+    ports: ["127.0.0.1:5601:5601"]
+    depends_on: [elasticsearch]
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    environment:
+      ES_URL: http://elasticsearch:9200
+      AIRWATCH_ADMIN_TOKEN: ${AIRWATCH_ADMIN_TOKEN}
+      AIRWATCH_SESSION_KEY: ${AIRWATCH_SESSION_KEY}
+      ES_DASHBOARD_USER: dashboard_reader
+      ES_DASHBOARD_PASSWORD: ${ES_DASHBOARD_PASSWORD}
+    volumes:
+      - ./data/monitoring:/app/monitoring:ro
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [elasticsearch]
+    restart: unless-stopped
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode1:
+  hadoop_datanode2:
+  es_data:
+  ivy_cache:

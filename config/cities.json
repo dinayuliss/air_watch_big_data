@@ -1,0 +1,12 @@
+[
+  {"label": "Jakarta",       "lat": -6.2088, "lon": 106.8456},
+  {"label": "Bandung",       "lat": -6.9175, "lon": 107.6191},
+  {"label": "Semarang",      "lat": -6.9667, "lon": 110.4167},
+  {"label": "Yogyakarta",    "lat": -7.7956, "lon": 110.3695},
+  {"label": "Surabaya",      "lat": -7.2575, "lon": 112.7521},
+  {"label": "Medan",         "lat":  3.5952, "lon":  98.6722},
+  {"label": "Pekanbaru",     "lat":  0.5071, "lon": 101.4478},
+  {"label": "Palembang",     "lat": -2.9761, "lon": 104.7754},
+  {"label": "Pontianak",     "lat": -0.0263, "lon": 109.3425},
+  {"label": "Palangka Raya", "lat": -2.2161, "lon": 113.9135}
+]

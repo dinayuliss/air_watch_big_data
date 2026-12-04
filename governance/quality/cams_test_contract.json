@@ -1,0 +1,49 @@
+{
+  "dataset": "cams_synthetic_test",
+  "version": "1.0.0",
+  "owner": "Kelompok 3 - data engineering",
+  "steward": "steward",
+  "source": "CAMS Global via Open-Meteo",
+  "classification": "public",
+  "pii": false,
+  "refresh": "daily",
+  "timezone": "UTC",
+  "historical_start": "2023-01-01",
+  "expected_locations": 38,
+  "expected_records_per_location_day": 24,
+  "primary_key": [
+    "province",
+    "ts"
+  ],
+  "required_fields": [
+    "province",
+    "ts",
+    "lat",
+    "lon",
+    "pm2_5",
+    "pm10",
+    "carbon_monoxide",
+    "nitrogen_dioxide",
+    "sulphur_dioxide",
+    "ozone",
+    "us_aqi"
+  ],
+  "nonnegative_fields": [
+    "pm2_5",
+    "pm10",
+    "carbon_monoxide",
+    "nitrogen_dioxide",
+    "sulphur_dioxide",
+    "ozone",
+    "us_aqi"
+  ],
+  "dq_gate_min_pass_rate": 0.99,
+  "layers": {
+    "landing": "/datalake/testing/cams/landing",
+    "bronze": "/datalake/testing/cams/bronze",
+    "silver": "/datalake/testing/cams/silver",
+    "gold": "/datalake/testing/cams/gold",
+    "quarantine": "/datalake/testing/cams/quarantine",
+    "dq_report": "/datalake/testing/cams/dq_report"
+  }
+}

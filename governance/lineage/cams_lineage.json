@@ -1,0 +1,71 @@
+{
+  "dataset": "cams_air_quality",
+  "pipeline_version": "8.0",
+  "owner": "AirWatch Indonesia",
+  "classification": "Public",
+  "source": "CAMS Global via Open-Meteo",
+  "processing_engine": "Apache Spark",
+  "storage_engine": "HDFS and Delta Lake",
+  "serving_engine": "Elasticsearch",
+  "quality_threshold": 0.99,
+  "stages": [
+    {
+      "id": 1,
+      "name": "Ingestion",
+      "technology": "Python",
+      "input": "Open-Meteo API",
+      "output": "/datalake/cams/landing"
+    },
+    {
+      "id": 2,
+      "name": "Quality Validation",
+      "technology": "PySpark",
+      "input": "/datalake/cams/landing",
+      "output": "Validated batch",
+      "quarantine": "/datalake/quarantine/cams_batch",
+      "audit": "/datalake/_governance/batch_quality"
+    },
+    {
+      "id": 3,
+      "name": "Bronze",
+      "technology": "Delta Lake",
+      "input": "Validated batch",
+      "output": "/datalake/cams/bronze"
+    },
+    {
+      "id": 4,
+      "name": "Silver",
+      "technology": "PySpark and Delta Lake",
+      "input": "/datalake/cams/bronze",
+      "output": "/datalake/cams/silver"
+    },
+    {
+      "id": 5,
+      "name": "Gold",
+      "technology": "PySpark and Delta Lake",
+      "input": "/datalake/cams/silver",
+      "output": "/datalake/cams/gold"
+    },
+    {
+      "id": 6,
+      "name": "Serving",
+      "technology": "Elasticsearch",
+      "input": "/datalake/cams/gold",
+      "output": "cams-daily"
+    },
+    {
+      "id": 7,
+      "name": "Visualization",
+      "technology": "Flask and JavaScript",
+      "input": "cams-daily",
+      "output": "AirWatch Indonesia Dashboard"
+    }
+  ],
+  "quality_policy": {
+    "minimum_pass_rate": 0.99,
+    "require_zero_invalid_records": true,
+    "on_failure": "Quarantine and block batch",
+    "manifest_commit": "Only after successful pipeline"
+  },
+  "audit_path": "/datalake/_governance/pipeline_runs"
+}

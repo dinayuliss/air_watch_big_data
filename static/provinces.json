@@ -1,0 +1,230 @@
+[
+  {
+    "province": "Aceh",
+    "label": "Banda Aceh",
+    "lat": 5.55,
+    "lon": 95.32
+  },
+  {
+    "province": "Sumatera Utara",
+    "label": "Medan",
+    "lat": 3.59,
+    "lon": 98.67
+  },
+  {
+    "province": "Sumatera Barat",
+    "label": "Padang",
+    "lat": -0.95,
+    "lon": 100.35
+  },
+  {
+    "province": "Riau",
+    "label": "Pekanbaru",
+    "lat": 0.51,
+    "lon": 101.45
+  },
+  {
+    "province": "Kepulauan Riau",
+    "label": "Tanjung Pinang",
+    "lat": 0.92,
+    "lon": 104.45
+  },
+  {
+    "province": "Jambi",
+    "label": "Jambi",
+    "lat": -1.61,
+    "lon": 103.61
+  },
+  {
+    "province": "Sumatera Selatan",
+    "label": "Palembang",
+    "lat": -2.99,
+    "lon": 104.76
+  },
+  {
+    "province": "Bengkulu",
+    "label": "Bengkulu",
+    "lat": -3.8,
+    "lon": 102.26
+  },
+  {
+    "province": "Lampung",
+    "label": "Bandar Lampung",
+    "lat": -5.43,
+    "lon": 105.26
+  },
+  {
+    "province": "Kepulauan Bangka Belitung",
+    "label": "Pangkalpinang",
+    "lat": -2.13,
+    "lon": 106.11
+  },
+  {
+    "province": "DKI Jakarta",
+    "label": "Jakarta",
+    "lat": -6.21,
+    "lon": 106.85
+  },
+  {
+    "province": "Banten",
+    "label": "Serang",
+    "lat": -6.12,
+    "lon": 106.15
+  },
+  {
+    "province": "Jawa Barat",
+    "label": "Bandung",
+    "lat": -6.92,
+    "lon": 107.62
+  },
+  {
+    "province": "Jawa Tengah",
+    "label": "Semarang",
+    "lat": -6.97,
+    "lon": 110.42
+  },
+  {
+    "province": "DI Yogyakarta",
+    "label": "Yogyakarta",
+    "lat": -7.8,
+    "lon": 110.37
+  },
+  {
+    "province": "Jawa Timur",
+    "label": "Surabaya",
+    "lat": -7.26,
+    "lon": 112.75
+  },
+  {
+    "province": "Bali",
+    "label": "Denpasar",
+    "lat": -8.65,
+    "lon": 115.22
+  },
+  {
+    "province": "Nusa Tenggara Barat",
+    "label": "Mataram",
+    "lat": -8.58,
+    "lon": 116.12
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "label": "Kupang",
+    "lat": -10.17,
+    "lon": 123.61
+  },
+  {
+    "province": "Kalimantan Barat",
+    "label": "Pontianak",
+    "lat": -0.03,
+    "lon": 109.34
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "label": "Palangka Raya",
+    "lat": -2.21,
+    "lon": 113.91
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "label": "Banjarbaru",
+    "lat": -3.44,
+    "lon": 114.83
+  },
+  {
+    "province": "Kalimantan Timur",
+    "label": "Samarinda",
+    "lat": -0.5,
+    "lon": 117.15
+  },
+  {
+    "province": "Kalimantan Utara",
+    "label": "Tanjung Selor",
+    "lat": 2.84,
+    "lon": 117.37
+  },
+  {
+    "province": "Sulawesi Utara",
+    "label": "Manado",
+    "lat": 1.49,
+    "lon": 124.84
+  },
+  {
+    "province": "Gorontalo",
+    "label": "Gorontalo",
+    "lat": 0.54,
+    "lon": 123.06
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "label": "Palu",
+    "lat": -0.9,
+    "lon": 119.87
+  },
+  {
+    "province": "Sulawesi Barat",
+    "label": "Mamuju",
+    "lat": -2.68,
+    "lon": 118.89
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "label": "Makassar",
+    "lat": -5.15,
+    "lon": 119.43
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "label": "Kendari",
+    "lat": -3.99,
+    "lon": 122.51
+  },
+  {
+    "province": "Maluku",
+    "label": "Ambon",
+    "lat": -3.7,
+    "lon": 128.18
+  },
+  {
+    "province": "Maluku Utara",
+    "label": "Sofifi",
+    "lat": 0.73,
+    "lon": 127.58
+  },
+  {
+    "province": "Papua",
+    "label": "Jayapura",
+    "lat": -2.53,
+    "lon": 140.72
+  },
+  {
+    "province": "Papua Barat",
+    "label": "Manokwari",
+    "lat": -0.86,
+    "lon": 134.08
+  },
+  {
+    "province": "Papua Barat Daya",
+    "label": "Sorong",
+    "lat": -0.88,
+    "lon": 131.25
+  },
+  {
+    "province": "Papua Tengah",
+    "label": "Nabire",
+    "lat": -3.36,
+    "lon": 135.5
+  },
+  {
+    "province": "Papua Pegunungan",
+    "label": "Wamena",
+    "lat": -4.1,
+    "lon": 138.95
+  },
+  {
+    "province": "Papua Selatan",
+    "label": "Merauke",
+    "lat": -8.49,
+    "lon": 140.4
+  }
+]

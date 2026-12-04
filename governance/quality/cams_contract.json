@@ -1,0 +1,63 @@
+{
+  "dataset": "cams_air_quality",
+  "version": "1.1.0",
+  "owner": "Kelompok 3 - data engineering",
+  "steward": "steward",
+  "source": "CAMS Global via Open-Meteo",
+  "classification": "public",
+  "pii": false,
+  "refresh": "daily",
+  "timezone": "UTC",
+  "historical_start": "2023-01-01",
+  "expected_locations": 38,
+  "expected_records_per_location_day": 24,
+  "primary_key": [
+    "province",
+    "ts"
+  ],
+  "required_fields": [
+    "province",
+    "ts",
+    "lat",
+    "lon",
+    "pm2_5",
+    "pm10",
+    "carbon_monoxide",
+    "nitrogen_dioxide",
+    "sulphur_dioxide",
+    "ozone",
+    "us_aqi",
+    "label"
+  ],
+  "nonnegative_fields": [
+    "pm2_5",
+    "pm10",
+    "carbon_monoxide",
+    "nitrogen_dioxide",
+    "sulphur_dioxide",
+    "ozone",
+    "us_aqi"
+  ],
+  "dq_gate_min_pass_rate": 0.99,
+  "layers": {
+    "landing": "/datalake/cams/landing",
+    "bronze": "/datalake/cams/bronze",
+    "silver": "/datalake/cams/silver",
+    "gold": "/datalake/cams/gold",
+    "quarantine": "/datalake/quarantine/cams",
+    "dq_report": "/datalake/_governance/cams_dq"
+  },
+  "reference_validation": {
+    "reference_file": "/opt/governance/reference/provinces.json",
+    "province_must_exist": true,
+    "label_must_match": true,
+    "coordinate_tolerance": 1e-06
+  },
+  "completeness_validation": {
+    "enabled": true,
+    "expected_hourly_records": 24,
+    "timezone": "UTC",
+    "allow_partial_day": false
+  },
+  "require_zero_invalid_records": true
+}
